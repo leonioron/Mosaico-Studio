@@ -188,10 +188,9 @@ export const GalleryView: React.FC<GalleryViewProps> = ({
               onClick={() => fileInputRef.current?.click()}
               aria-label="Importar fotos do dispositivo"
               title="Importar fotos"
-              className="btn-primary !px-3.5 text-xs shrink-0"
+              className="btn-primary !p-0 w-11 h-11 shrink-0"
             >
-              <Upload className="w-4 h-4" />
-              <span>{uploading ? 'Lendo...' : 'Importar'}</span>
+              <Upload className={uploading ? 'w-5 h-5 animate-pulse' : 'w-5 h-5'} />
             </button>
           </>
         ) : (

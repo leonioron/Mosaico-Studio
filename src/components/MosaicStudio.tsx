@@ -97,7 +97,6 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<number>(0);
   const [swapSourceIdx, setSwapSourceIdx] = useState<number | null>(null);
   const [selectedOverlayId, setSelectedOverlayId] = useState<string | null>(null);
-  const [slotFilter, setSlotFilter] = useState<'all' | '2' | '3' | '4' | '5+'>('all');
   const [dragOverIdx, setDragOverIdx] = useState<number | null>(null);
 
   // Text builder draft
@@ -327,14 +326,6 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
   const activeSlotPhoto = activeSlot.photoId ? photoMap.get(activeSlot.photoId) : undefined;
   const activeOverlay = project.overlays.find((o) => o.id === selectedOverlayId) || null;
 
-  const filteredTemplates = MOSAIC_TEMPLATES.filter((t) => {
-    if (slotFilter === 'all') return true;
-    if (slotFilter === '2') return t.slotCount === 2;
-    if (slotFilter === '3') return t.slotCount === 3;
-    if (slotFilter === '4') return t.slotCount === 4;
-    return t.slotCount >= 5;
-  });
-
   const canvasBgStyle: React.CSSProperties =
     project.background.type === 'gradient' && project.background.colorB
       ? {
@@ -356,68 +347,18 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
     e.target.value = '';
   };
 
+  const canvasMaxWidthClass =
+    project.aspectRatio === '9:16'
+      ? 'max-w-[205px] sm:max-w-[280px]'
+      : project.aspectRatio === '4:5' || project.aspectRatio === '3:4'
+        ? 'max-w-[260px] sm:max-w-[360px]'
+        : 'max-w-[310px] sm:max-w-[440px]';
+
   return (
     <section className="pt-8 max-w-7xl mx-auto px-3 sm:px-6 min-w-0">
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] gap-4 sm:gap-6 items-start min-w-0">
-        {/* LEFT COLUMN: Project Bar + Live Interactive Mosaic Canvas */}
-        <div className="space-y-3.5 min-w-0">
-          {/* Compact Top Project Action Bar */}
-          <div className="surface-card p-2.5 sm:p-3 flex items-center gap-2 min-w-0">
-            <input
-              type="text"
-              value={project.title}
-              onChange={(e) => updateProject({ title: e.target.value })}
-              aria-label="Nome do mosaico"
-              placeholder="Nome do mosaico..."
-              className="input-tactile flex-1 min-w-0 w-0 text-sm font-extrabold"
-            />
-            <input
-              ref={multiUploadRef}
-              type="file"
-              accept="image/*"
-              multiple
-              className="hidden"
-              onChange={handleMultiFileUpload}
-            />
-            <button
-              type="button"
-              onClick={() => multiUploadRef.current?.click()}
-              aria-label="Carregar várias fotos para o mosaico"
-              title="Carregar fotos"
-              className="btn-cushion !p-0 w-11 h-11 shrink-0"
-            >
-              <Upload className="w-5 h-5 text-[#1D78B8]" />
-            </button>
-            <button
-              type="button"
-              onClick={onCreateNewProject}
-              aria-label="Novo mosaico"
-              title="Novo mosaico"
-              className="btn-cushion !p-0 w-11 h-11 shrink-0"
-            >
-              <Plus className="w-5 h-5 text-[#16805A]" />
-            </button>
-            <button
-              type="button"
-              onClick={onSaveProjectSnapshot}
-              aria-label="Salvar mosaico"
-              title="Salvar"
-              className="btn-cushion !p-0 w-11 h-11 shrink-0"
-            >
-              <Save className="w-5 h-5 text-[#7C44B8]" />
-            </button>
-            <button
-              type="button"
-              onClick={onOpenExport}
-              aria-label="Exportar imagem PNG ou JPG"
-              title="Exportar PNG / JPG"
-              className="btn-primary !px-3 shrink-0"
-            >
-              <Download className="w-5 h-5" />
-              <span className="hidden sm:inline text-xs">Exportar</span>
-            </button>
-          </div>
-
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] gap-3.5 sm:gap-5 items-start min-w-0">
+        {/* 1. O Mosaico (sempre primeiro no topo para visualizar cada edição imediatamente) */}
+        <div className="space-y-3 min-w-0 lg:col-start-1 lg:row-start-1">
           {/* Swap Mode Guidance Strip */}
           {swapSourceIdx !== null && (
             <div className="chip-active px-3.5 py-2.5 flex items-center justify-between gap-2 min-w-0">
@@ -438,13 +379,13 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
           )}
 
           {/* Live Interactive Mosaic Stage */}
-          <div className="surface-card p-3 sm:p-5 flex flex-col items-center justify-center min-w-0">
+          <div className="surface-card p-2.5 sm:p-4 flex flex-col items-center justify-center min-w-0">
             <div
               ref={canvasRef}
               onPointerMove={handleCanvasPointerMove}
               onPointerUp={handleCanvasPointerUp}
               onPointerCancel={handleCanvasPointerUp}
-              className="w-full max-w-[460px] rounded-[14px] shadow-[0_6px_18px_rgba(74,70,52,0.16)] border-2 border-[#B9B28E] relative overflow-hidden touch-none select-none"
+              className={`w-full ${canvasMaxWidthClass} rounded-[14px] shadow-[0_6px_18px_rgba(74,70,52,0.16)] border-2 border-[#B9B28E] relative overflow-hidden touch-none select-none`}
               style={{
                 aspectRatio: `${ratioInfo.w} / ${ratioInfo.h}`,
                 ...canvasBgStyle,
@@ -624,72 +565,11 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
                 );
               })}
             </div>
-
-            {/* Compact Quick Position Action Bar directly under Canvas */}
-            <div className="mt-3 w-full max-w-[460px] flex items-center justify-between gap-1.5 min-w-0">
-              <div className="flex items-center gap-1.5 min-w-0">
-                <button
-                  type="button"
-                  onClick={() => shiftSlotOrder(-1)}
-                  aria-label="Mover foto para posição anterior"
-                  title="Mover ordem para trás"
-                  className="btn-cushion !p-0 w-11 h-11 shrink-0"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSwapSourceIdx(
-                      swapSourceIdx === selectedSlotIdx ? null : selectedSlotIdx
-                    )
-                  }
-                  aria-label="Trocar posição com outra célula"
-                  title="Trocar posição"
-                  className={`min-h-[44px] px-3 rounded-[14px] flex items-center gap-1.5 text-xs font-extrabold cursor-pointer ${
-                    swapSourceIdx !== null ? 'chip-active' : 'btn-cushion'
-                  }`}
-                >
-                  <ArrowLeftRight className="w-4 h-4 text-[#D96500] shrink-0" />
-                  <span className="font-mono-num">#{selectedSlotIdx + 1}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => shiftSlotOrder(1)}
-                  aria-label="Mover foto para próxima posição"
-                  title="Mover ordem para frente"
-                  className="btn-cushion !p-0 w-11 h-11 shrink-0"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={shuffleSlots}
-                  aria-label="Embaralhar ordem das fotos"
-                  title="Embaralhar ordem"
-                  className="btn-cushion !p-0 w-11 h-11"
-                >
-                  <Shuffle className="w-4 h-4 text-[#7C44B8]" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenPhotoPicker(selectedSlotIdx)}
-                  aria-label="Trocar foto desta célula"
-                  title="Escolher foto"
-                  className="btn-cushion !p-0 w-11 h-11"
-                >
-                  <ImagePlus className="w-5 h-5 text-[#1D78B8]" />
-                </button>
-              </div>
-            </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Icon-First Tool Dock */}
-        <div className="surface-card p-3.5 sm:p-4 space-y-4 min-w-0">
+        {/* 2. Edições do Mosaico (logo abaixo do mosaico no mobile e ao lado no desktop) */}
+        <div className="surface-card p-3.5 sm:p-4 space-y-4 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
           {/* 5 Compact Icon Panel Tabs */}
           <div className="grid grid-cols-5 gap-1.5 min-w-0">
             {(
@@ -731,47 +611,22 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
           {/* PANEL 1: Templates & Aspect Ratio */}
           {panel === 'layout' && (
             <div className="space-y-4 min-w-0">
-              {/* Slot count filter */}
-              <div className="grid grid-cols-5 gap-1.5 min-w-0">
-                {(
-                  [
-                    { id: 'all', label: 'Todos' },
-                    { id: '2', label: '2' },
-                    { id: '3', label: '3' },
-                    { id: '4', label: '4' },
-                    { id: '5+', label: '5–9' },
-                  ] as const
-                ).map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setSlotFilter(f.id)}
-                    className={`min-h-[44px] font-mono-num text-xs font-bold cursor-pointer ${
-                      slotFilter === f.id ? 'chip-active' : 'chip-idle'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Templates Grid */}
-              <div className="grid grid-cols-3 gap-2 min-w-0">
-                {filteredTemplates.map((tpl) => {
+              {/* Templates Single-Row Horizontal Strip (image only, no name) */}
+              <div className="scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0">
+                {MOSAIC_TEMPLATES.map((tpl) => {
                   const active = tpl.id === project.templateId;
                   return (
                     <button
                       key={tpl.id}
                       type="button"
                       onClick={() => handleSelectTemplate(tpl)}
-                      className={`p-2 rounded-[14px] flex flex-col items-center gap-1.5 cursor-pointer min-w-0 ${
+                      aria-label={tpl.name}
+                      title={tpl.name}
+                      className={`p-2 rounded-[14px] flex items-center justify-center shrink-0 cursor-pointer transition-transform active:scale-95 ${
                         active ? 'chip-active' : 'chip-idle'
                       }`}
                     >
                       <TemplateMiniGlyph template={tpl} active={active} />
-                      <span className="text-[11px] font-bold truncate w-full text-center">
-                        {tpl.name}
-                      </span>
                     </button>
                   );
                 })}
@@ -810,20 +665,54 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
           {/* PANEL 2: Slot Order, Position, Zoom, Rotate & Flip */}
           {panel === 'position' && (
             <div className="space-y-3.5 min-w-0">
-              {/* Slot Quick Selector Strip */}
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 min-w-0">
-                {template.cells.map((_, idx) => (
+              {/* Order & Position Quick Controls */}
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <div className="flex items-center gap-1.5 min-w-0">
                   <button
-                    key={idx}
                     type="button"
-                    onClick={() => setSelectedSlotIdx(idx)}
-                    className={`min-w-[44px] min-h-[44px] font-mono-num text-xs font-extrabold shrink-0 cursor-pointer ${
-                      selectedSlotIdx === idx ? 'chip-active' : 'chip-idle'
+                    onClick={() => shiftSlotOrder(-1)}
+                    aria-label="Mover foto para posição anterior"
+                    title="Mover ordem para trás"
+                    className="btn-cushion !p-0 w-11 h-11 shrink-0"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSwapSourceIdx(
+                        swapSourceIdx === selectedSlotIdx ? null : selectedSlotIdx
+                      )
+                    }
+                    aria-label="Trocar posição com outra célula"
+                    title="Trocar posição"
+                    className={`min-h-[44px] px-3 rounded-[14px] flex items-center gap-1.5 text-xs font-extrabold cursor-pointer ${
+                      swapSourceIdx !== null ? 'chip-active' : 'btn-cushion'
                     }`}
                   >
-                    #{idx + 1}
+                    <ArrowLeftRight className="w-4 h-4 text-[#D96500] shrink-0" />
+                    <span className="font-mono-num">#{selectedSlotIdx + 1}</span>
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => shiftSlotOrder(1)}
+                    aria-label="Mover foto para próxima posição"
+                    title="Mover ordem para frente"
+                    className="btn-cushion !p-0 w-11 h-11 shrink-0"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={shuffleSlots}
+                  aria-label="Embaralhar ordem das fotos"
+                  title="Embaralhar ordem"
+                  className="btn-cushion !p-0 w-11 h-11 shrink-0"
+                >
+                  <Shuffle className="w-4 h-4 text-[#7C44B8]" />
+                </button>
               </div>
 
               {/* Transform Icon Actions */}
@@ -1029,7 +918,7 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
                 <p className="text-xs font-extrabold text-[#6C664C] mb-2">
                   Fundo do Mosaico
                 </p>
-                <div className="grid grid-cols-5 gap-2 min-w-0">
+                <div className="scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0">
                   {BACKGROUND_PRESETS.map((preset) => {
                     const isSelected =
                       project.background.type === preset.bg.type &&
@@ -1045,7 +934,7 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
                         title={preset.name}
                         aria-label={`Fundo ${preset.name}`}
                         onClick={() => updateProject({ background: { ...preset.bg } })}
-                        className={`min-h-[44px] rounded-[12px] border-2 cursor-pointer transition-transform active:scale-95 ${
+                        className={`w-11 h-11 shrink-0 rounded-[12px] border-2 cursor-pointer transition-transform active:scale-95 ${
                           isSelected
                             ? 'border-[#D96500] ring-2 ring-[#EE7800]/35'
                             : 'border-[#B9B28E]'
@@ -1115,9 +1004,9 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
                 ))}
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 min-w-0">
                 <p className="text-xs font-extrabold text-[#6C664C]">Cor do texto</p>
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0">
                   {TEXT_COLORS.map((c) => (
                     <button
                       key={c}
@@ -1129,11 +1018,11 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
                           updateOverlay(activeOverlay.id, { textColor: c });
                         }
                       }}
-                      className={`w-10 h-10 rounded-[10px] border-2 cursor-pointer ${
+                      className={`w-11 h-11 shrink-0 rounded-[10px] border-2 cursor-pointer transition-transform active:scale-95 ${
                         (activeOverlay?.type === 'text'
                           ? activeOverlay.textColor
                           : newTextColor) === c
-                          ? 'border-[#D96500] scale-105'
+                          ? 'border-[#D96500] ring-2 ring-[#EE7800]/35'
                           : 'border-[#B9B28E]'
                       }`}
                       style={{ backgroundColor: c }}
@@ -1142,9 +1031,9 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 min-w-0">
                 <p className="text-xs font-extrabold text-[#6C664C]">Fundo da etiqueta</p>
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0">
                   {TEXT_BGS.map((c) => (
                     <button
                       key={c}
@@ -1156,11 +1045,11 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
                           updateOverlay(activeOverlay.id, { bgColor: c });
                         }
                       }}
-                      className={`w-10 h-10 rounded-[10px] border-2 cursor-pointer text-[10px] font-bold flex items-center justify-center ${
+                      className={`w-11 h-11 shrink-0 rounded-[10px] border-2 cursor-pointer text-[10px] font-bold flex items-center justify-center transition-transform active:scale-95 ${
                         (activeOverlay?.type === 'text'
                           ? activeOverlay.bgColor
                           : newTextBg) === c
-                          ? 'border-[#D96500] scale-105'
+                          ? 'border-[#D96500] ring-2 ring-[#EE7800]/35'
                           : 'border-[#B9B28E]'
                       }`}
                       style={{
@@ -1228,7 +1117,7 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
           {/* PANEL 5: Decorative Vector Stickers */}
           {panel === 'stickers' && (
             <div className="space-y-3.5 min-w-0">
-              <div className="grid grid-cols-4 gap-2 min-w-0">
+              <div className="scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0">
                 {STICKER_CATALOG.map((stk) => (
                   <button
                     key={stk.id}
@@ -1236,12 +1125,9 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
                     onClick={() => handleAddStickerOverlay(stk.id)}
                     aria-label={`Adicionar adesivo ${stk.label}`}
                     title={stk.label}
-                    className="chip-idle p-2 flex flex-col items-center justify-center gap-1 cursor-pointer transition-transform active:scale-95"
+                    className="chip-idle p-2 w-14 h-14 shrink-0 flex items-center justify-center cursor-pointer transition-transform active:scale-95"
                   >
                     <StickerSvg stickerId={stk.id} size={38} />
-                    <span className="text-[10px] font-bold truncate w-full text-center">
-                      {stk.label}
-                    </span>
                   </button>
                 ))}
               </div>
@@ -1295,6 +1181,63 @@ export const MosaicStudio: React.FC<MosaicStudioProps> = ({
               )}
             </div>
           )}
+        </div>
+
+        {/* 3. Card com nome do mosaico e ações (Carregar, Novo, Salvar, Exportar) */}
+        <div className="surface-card p-2.5 sm:p-3 flex items-center gap-2 min-w-0 lg:col-start-1 lg:row-start-2">
+          <input
+            type="text"
+            value={project.title}
+            onChange={(e) => updateProject({ title: e.target.value })}
+            aria-label="Nome do mosaico"
+            placeholder="Nome do mosaico..."
+            className="input-tactile flex-1 min-w-0 w-0 text-sm font-extrabold"
+          />
+          <input
+            ref={multiUploadRef}
+            type="file"
+            accept="image/*"
+            multiple
+            className="hidden"
+            onChange={handleMultiFileUpload}
+          />
+          <button
+            type="button"
+            onClick={() => multiUploadRef.current?.click()}
+            aria-label="Carregar várias fotos para o mosaico"
+            title="Carregar fotos"
+            className="btn-cushion !p-0 w-11 h-11 shrink-0"
+          >
+            <Upload className="w-5 h-5 text-[#1D78B8]" />
+          </button>
+          <button
+            type="button"
+            onClick={onCreateNewProject}
+            aria-label="Novo mosaico"
+            title="Novo mosaico"
+            className="btn-cushion !p-0 w-11 h-11 shrink-0"
+          >
+            <Plus className="w-5 h-5 text-[#16805A]" />
+          </button>
+          <button
+            type="button"
+            onClick={onSaveProjectSnapshot}
+            aria-label="Salvar mosaico"
+            title="Salvar"
+            className="btn-cushion !p-0 w-11 h-11 shrink-0"
+          >
+            <Save className="w-5 h-5 text-[#7C44B8]" />
+          </button>
+          <button
+            type="button"
+            onClick={onOpenExport}
+            aria-label="Exportar imagem PNG ou JPG"
+            title="Exportar PNG / JPG"
+            className="btn-primary !px-3 shrink-0"
+          >
+            <Download className="w-5 h-5" />
+            <span className="hidden sm:inline text-xs">Exportar</span>
+          </button>
         </div>
       </div>
     </section>

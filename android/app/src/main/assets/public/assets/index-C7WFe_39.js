@@ -13227,10 +13227,10 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 	});
 };
 // node_modules/@capacitor/filesystem/dist/esm/index.js
-var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-BvPl76zK.js").then((m) => new m.FilesystemWeb()), []) });
+var Filesystem = registerPlugin("Filesystem", { web: () => __vitePreload(() => import("./web-CyAycE2F.js").then((m) => new m.FilesystemWeb()), []) });
 f();
 // node_modules/@capacitor/share/dist/esm/index.js
-var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-BS0LTYru.js").then((m) => new m.ShareWeb()), []) });
+var Share = registerPlugin("Share", { web: () => __vitePreload(() => import("./web-e-OwiqBQ.js").then((m) => new m.ShareWeb()), []) });
 // src/utils/exportHelper.ts
 function triggerWebBlobDownload(blob, filename) {
 	const url = URL.createObjectURL(blob);
@@ -15563,14 +15563,14 @@ var GalleryView = ({ photos, projects, activeProjectId, onUploadFiles, onEditPho
 					multiple: true,
 					className: "hidden",
 					onChange: handleUpload
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
 					disabled: uploading,
 					onClick: () => fileInputRef.current?.click(),
 					"aria-label": "Importar fotos do dispositivo",
 					title: "Importar fotos",
-					className: "btn-primary !px-3.5 text-xs shrink-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: uploading ? "Lendo..." : "Importar" })]
+					className: "btn-primary !p-0 w-11 h-11 shrink-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: uploading ? "w-5 h-5 animate-pulse" : "w-5 h-5" })
 				})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: onCreateNewProject,
@@ -15965,7 +15965,6 @@ var MosaicStudio = ({ project, photos, onChangeProject, onSaveProjectSnapshot, o
 	const [selectedSlotIdx, setSelectedSlotIdx] = (0, import_react.useState)(0);
 	const [swapSourceIdx, setSwapSourceIdx] = (0, import_react.useState)(null);
 	const [selectedOverlayId, setSelectedOverlayId] = (0, import_react.useState)(null);
-	const [slotFilter, setSlotFilter] = (0, import_react.useState)("all");
 	const [dragOverIdx, setDragOverIdx] = (0, import_react.useState)(null);
 	const [newText, setNewText] = (0, import_react.useState)("");
 	const [newTextColor, setNewTextColor] = (0, import_react.useState)("#4A4634");
@@ -16156,13 +16155,6 @@ var MosaicStudio = ({ project, photos, onChangeProject, onSaveProjectSnapshot, o
 	const activeSlot = project.slots[selectedSlotIdx] || createEmptySlot(selectedSlotIdx);
 	const activeSlotPhoto = activeSlot.photoId ? photoMap.get(activeSlot.photoId) : void 0;
 	const activeOverlay = project.overlays.find((o) => o.id === selectedOverlayId) || null;
-	const filteredTemplates = MOSAIC_TEMPLATES.filter((t) => {
-		if (slotFilter === "all") return true;
-		if (slotFilter === "2") return t.slotCount === 2;
-		if (slotFilter === "3") return t.slotCount === 3;
-		if (slotFilter === "4") return t.slotCount === 4;
-		return t.slotCount >= 5;
-	});
 	const canvasBgStyle = project.background.type === "gradient" && project.background.colorB ? { background: `linear-gradient(135deg, ${project.background.colorA}, ${project.background.colorB})` } : project.background.type === "dots" ? {
 		backgroundColor: project.background.colorA,
 		backgroundImage: `radial-gradient(${project.background.colorB || "rgba(148,138,76,0.32)"} 1.5px, transparent 1.5px)`,
@@ -16173,70 +16165,15 @@ var MosaicStudio = ({ project, photos, onChangeProject, onSaveProjectSnapshot, o
 		await onUploadMultipleToMosaic(e.target.files);
 		e.target.value = "";
 	};
+	const canvasMaxWidthClass = project.aspectRatio === "9:16" ? "max-w-[205px] sm:max-w-[280px]" : project.aspectRatio === "4:5" || project.aspectRatio === "3:4" ? "max-w-[260px] sm:max-w-[360px]" : "max-w-[310px] sm:max-w-[440px]";
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		className: "pt-8 max-w-7xl mx-auto px-3 sm:px-6 min-w-0",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] gap-4 sm:gap-6 items-start min-w-0",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "space-y-3.5 min-w-0",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "surface-card p-2.5 sm:p-3 flex items-center gap-2 min-w-0",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								type: "text",
-								value: project.title,
-								onChange: (e) => updateProject({ title: e.target.value }),
-								"aria-label": "Nome do mosaico",
-								placeholder: "Nome do mosaico...",
-								className: "input-tactile flex-1 min-w-0 w-0 text-sm font-extrabold"
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-								ref: multiUploadRef,
-								type: "file",
-								accept: "image/*",
-								multiple: true,
-								className: "hidden",
-								onChange: handleMultiFileUpload
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => multiUploadRef.current?.click(),
-								"aria-label": "Carregar várias fotos para o mosaico",
-								title: "Carregar fotos",
-								className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-5 h-5 text-[#1D78B8]" })
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: onCreateNewProject,
-								"aria-label": "Novo mosaico",
-								title: "Novo mosaico",
-								className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-5 h-5 text-[#16805A]" })
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: onSaveProjectSnapshot,
-								"aria-label": "Salvar mosaico",
-								title: "Salvar",
-								className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Save, { className: "w-5 h-5 text-[#7C44B8]" })
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: onOpenExport,
-								"aria-label": "Exportar imagem PNG ou JPG",
-								title: "Exportar PNG / JPG",
-								className: "btn-primary !px-3 shrink-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-5 h-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "hidden sm:inline text-xs",
-									children: "Exportar"
-								})]
-							})
-						]
-					}),
-					swapSourceIdx !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] gap-3.5 sm:gap-5 items-start min-w-0",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-3 min-w-0 lg:col-start-1 lg:row-start-1",
+					children: [swapSourceIdx !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "chip-active px-3.5 py-2.5 flex items-center justify-between gap-2 min-w-0",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-2 min-w-0",
@@ -16250,15 +16187,14 @@ var MosaicStudio = ({ project, photos, onChangeProject, onSaveProjectSnapshot, o
 							className: "btn-cushion !min-h-[34px] !min-w-[34px] !px-2.5 text-xs shrink-0",
 							children: "Sair"
 						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "surface-card p-3 sm:p-5 flex flex-col items-center justify-center min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "surface-card p-2.5 sm:p-4 flex flex-col items-center justify-center min-w-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							ref: canvasRef,
 							onPointerMove: handleCanvasPointerMove,
 							onPointerUp: handleCanvasPointerUp,
 							onPointerCancel: handleCanvasPointerUp,
-							className: "w-full max-w-[460px] rounded-[14px] shadow-[0_6px_18px_rgba(74,70,52,0.16)] border-2 border-[#B9B28E] relative overflow-hidden touch-none select-none",
+							className: `w-full ${canvasMaxWidthClass} rounded-[14px] shadow-[0_6px_18px_rgba(74,70,52,0.16)] border-2 border-[#B9B28E] relative overflow-hidden touch-none select-none`,
 							style: {
 								aspectRatio: `${ratioInfo.w} / ${ratioInfo.h}`,
 								...canvasBgStyle,
@@ -16381,506 +16317,522 @@ var MosaicStudio = ({ project, photos, onChangeProject, onSaveProjectSnapshot, o
 									})
 								}, ov.id);
 							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "mt-3 w-full max-w-[460px] flex items-center justify-between gap-1.5 min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1.5 min-w-0",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => shiftSlotOrder(-1),
-										"aria-label": "Mover foto para posição anterior",
-										title: "Mover ordem para trás",
-										className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-5 h-5" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => setSwapSourceIdx(swapSourceIdx === selectedSlotIdx ? null : selectedSlotIdx),
-										"aria-label": "Trocar posição com outra célula",
-										title: "Trocar posição",
-										className: `min-h-[44px] px-3 rounded-[14px] flex items-center gap-1.5 text-xs font-extrabold cursor-pointer ${swapSourceIdx !== null ? "chip-active" : "btn-cushion"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeftRight, { className: "w-4 h-4 text-[#D96500] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "font-mono-num",
-											children: ["#", selectedSlotIdx + 1]
-										})]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => shiftSlotOrder(1),
-										"aria-label": "Mover foto para próxima posição",
-										title: "Mover ordem para frente",
-										className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-5 h-5" })
-									})
-								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1.5 shrink-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: shuffleSlots,
-									"aria-label": "Embaralhar ordem das fotos",
-									title: "Embaralhar ordem",
-									className: "btn-cushion !p-0 w-11 h-11",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "w-4 h-4 text-[#7C44B8]" })
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => onOpenPhotoPicker(selectedSlotIdx),
-									"aria-label": "Trocar foto desta célula",
-									title: "Escolher foto",
-									className: "btn-cushion !p-0 w-11 h-11",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-5 h-5 text-[#1D78B8]" })
-								})]
-							})]
-						})]
-					})
-				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "surface-card p-3.5 sm:p-4 space-y-4 min-w-0",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "grid grid-cols-5 gap-1.5 min-w-0",
-						children: [
-							{
-								id: "layout",
-								label: "Grade",
-								color: "#D96500",
-								icon: LayoutGrid
-							},
-							{
-								id: "position",
-								label: "Ordem",
-								color: "#1D78B8",
-								icon: Move
-							},
-							{
-								id: "frame",
-								label: "Borda",
-								color: "#16805A",
-								icon: Frame
-							},
-							{
-								id: "text",
-								label: "Texto",
-								color: "#C93B62",
-								icon: Type
-							},
-							{
-								id: "stickers",
-								label: "Selo",
-								color: "#7C44B8",
-								icon: Sparkles
-							}
-						].map((t) => {
-							const Icon = t.icon;
-							const active = panel === t.id;
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => setPanel(t.id),
-								"aria-label": t.label,
-								title: t.label,
-								className: `min-h-[50px] px-1 rounded-[12px] flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-transform active:translate-y-[1px] ${active ? "chip-active" : "btn-cushion !px-1"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
-									className: "w-5 h-5 shrink-0",
-									style: { color: active ? "#D96500" : t.color }
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[10px] font-extrabold leading-none",
-									children: t.label
-								})]
-							}, t.id);
 						})
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
-					panel === "layout" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-4 min-w-0",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "grid grid-cols-5 gap-1.5 min-w-0",
-								children: [
-									{
-										id: "all",
-										label: "Todos"
-									},
-									{
-										id: "2",
-										label: "2"
-									},
-									{
-										id: "3",
-										label: "3"
-									},
-									{
-										id: "4",
-										label: "4"
-									},
-									{
-										id: "5+",
-										label: "5–9"
-									}
-								].map((f) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setSlotFilter(f.id),
-									className: `min-h-[44px] font-mono-num text-xs font-bold cursor-pointer ${slotFilter === f.id ? "chip-active" : "chip-idle"}`,
-									children: f.label
-								}, f.id))
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "grid grid-cols-3 gap-2 min-w-0",
-								children: filteredTemplates.map((tpl) => {
-									const active = tpl.id === project.templateId;
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => handleSelectTemplate(tpl),
-										className: `p-2 rounded-[14px] flex flex-col items-center gap-1.5 cursor-pointer min-w-0 ${active ? "chip-active" : "chip-idle"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TemplateMiniGlyph, {
-											template: tpl,
-											active
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "text-[11px] font-bold truncate w-full text-center",
-											children: tpl.name
-										})]
-									}, tpl.id);
-								})
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-extrabold text-[#6C664C] mb-2",
-									children: "Proporção do Mosaico"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "grid grid-cols-5 gap-1.5 min-w-0",
-									children: ASPECT_RATIOS.map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-										type: "button",
-										onClick: () => updateProject({ aspectRatio: r.id }),
-										className: `min-h-[44px] flex flex-col items-center justify-center cursor-pointer ${project.aspectRatio === r.id ? "chip-active" : "chip-idle"}`,
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-mono-num text-xs font-bold leading-none",
-											children: r.label
-										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "text-[10px] font-bold opacity-75 mt-0.5 leading-none",
-											children: r.sublabel
-										})]
-									}, r.id))
-								})]
-							})
-						]
-					}),
-					panel === "position" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-3.5 min-w-0",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "flex items-center gap-1.5 overflow-x-auto pb-1 min-w-0",
-								children: template.cells.map((_, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => setSelectedSlotIdx(idx),
-									className: `min-w-[44px] min-h-[44px] font-mono-num text-xs font-extrabold shrink-0 cursor-pointer ${selectedSlotIdx === idx ? "chip-active" : "chip-idle"}`,
-									children: ["#", idx + 1]
-								}, idx))
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-4 gap-2 min-w-0",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										disabled: !activeSlotPhoto,
-										onClick: () => updateSlot(selectedSlotIdx, { rotation: (activeSlot.rotation + 90) % 360 }),
-										"aria-label": "Girar foto 90 graus",
-										title: "Girar 90°",
-										className: "btn-cushion !p-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCw, { className: "w-5 h-5 text-[#1D78B8]" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										disabled: !activeSlotPhoto,
-										onClick: () => updateSlot(selectedSlotIdx, { flipH: !activeSlot.flipH }),
-										"aria-label": "Espelhar horizontal",
-										title: "Espelhar H",
-										className: `min-h-[44px] flex items-center justify-center cursor-pointer ${activeSlot.flipH ? "chip-active" : "btn-cushion !p-0"}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlipHorizontal2, { className: "w-5 h-5 text-[#16805A]" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										disabled: !activeSlotPhoto,
-										onClick: () => updateSlot(selectedSlotIdx, { flipV: !activeSlot.flipV }),
-										"aria-label": "Espelhar vertical",
-										title: "Espelhar V",
-										className: `min-h-[44px] flex items-center justify-center cursor-pointer ${activeSlot.flipV ? "chip-active" : "btn-cushion !p-0"}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlipVertical2, { className: "w-5 h-5 text-[#C93B62]" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										disabled: !activeSlotPhoto,
-										onClick: () => updateSlot(selectedSlotIdx, {
-											photoId: null,
-											zoom: 1,
-											offsetX: 0,
-											offsetY: 0,
-											rotation: 0,
-											flipH: false,
-											flipV: false
-										}),
-										"aria-label": "Limpar célula",
-										title: "Limpar célula",
-										className: "btn-cushion !p-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-5 h-5 text-[#C93B62]" })
-									})
-								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "surface-inset p-3 space-y-2 min-w-0",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center justify-between text-xs font-extrabold",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Zoom na célula #", selectedSlotIdx + 1] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "font-mono-num text-[#9A3412]",
-											children: [Math.round(activeSlot.zoom * 100), "%"]
-										})]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2 min-w-0",
-										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												disabled: !activeSlotPhoto,
-												"aria-label": "Diminuir zoom",
-												onClick: () => updateSlot(selectedSlotIdx, { zoom: Math.max(1, Number((activeSlot.zoom - .1).toFixed(2))) }),
-												className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-4 h-4" })
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-												type: "range",
-												min: 1,
-												max: 2.6,
-												step: .05,
-												disabled: !activeSlotPhoto,
-												value: activeSlot.zoom,
-												onChange: (e) => updateSlot(selectedSlotIdx, { zoom: Number(e.target.value) }),
-												className: "flex-1 min-w-0 w-0 slider-tactile"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												disabled: !activeSlotPhoto,
-												"aria-label": "Aumentar zoom",
-												onClick: () => updateSlot(selectedSlotIdx, { zoom: Math.min(2.6, Number((activeSlot.zoom + .1).toFixed(2))) }),
-												className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
-											})
-										]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-[11px] font-bold text-[#6C664C]",
-										children: "Arraste a foto no mosaico para enquadrar ou toque em Trocar para mudar de lugar."
-									})
-								]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-2 gap-2 min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => onOpenPhotoPicker(selectedSlotIdx),
-									className: "btn-cushion text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-4 h-4 text-[#1D78B8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Trocar Foto" })]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									disabled: !activeSlotPhoto,
-									onClick: () => {
-										if (activeSlotPhoto) onEditPhoto(activeSlotPhoto.id);
-									},
-									className: "btn-primary text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Editar Foto" })]
-								})]
-							})
-						]
-					}),
-					panel === "frame" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-3 min-w-0",
-						children: [
-							[
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "surface-card p-3.5 sm:p-4 space-y-4 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "grid grid-cols-5 gap-1.5 min-w-0",
+							children: [
 								{
-									key: "gap",
-									label: "Espaçamento",
-									min: 0,
-									max: 28
+									id: "layout",
+									label: "Grade",
+									color: "#D96500",
+									icon: LayoutGrid
 								},
 								{
-									key: "padding",
-									label: "Margem Externa",
-									min: 0,
-									max: 32
+									id: "position",
+									label: "Ordem",
+									color: "#1D78B8",
+									icon: Move
 								},
 								{
-									key: "radius",
-									label: "Arredondamento",
-									min: 0,
-									max: 32
+									id: "frame",
+									label: "Borda",
+									color: "#16805A",
+									icon: Frame
+								},
+								{
+									id: "text",
+									label: "Texto",
+									color: "#C93B62",
+									icon: Type
+								},
+								{
+									id: "stickers",
+									label: "Selo",
+									color: "#7C44B8",
+									icon: Sparkles
 								}
-							].map((item) => {
-								const val = project[item.key];
-								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "surface-inset p-3 space-y-2 min-w-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center justify-between text-xs font-extrabold",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "font-mono-num text-[#9A3412]",
-											children: [val, "px"]
-										})]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center gap-2 min-w-0",
-										children: [
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												"aria-label": `Diminuir ${item.label}`,
-												onClick: () => updateProject({ [item.key]: Math.max(item.min, val - 2) }),
-												className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-4 h-4" })
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-												type: "range",
-												min: item.min,
-												max: item.max,
-												value: val,
-												onChange: (e) => updateProject({ [item.key]: Number(e.target.value) }),
-												className: "flex-1 min-w-0 w-0 slider-tactile"
-											}),
-											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-												type: "button",
-												"aria-label": `Aumentar ${item.label}`,
-												onClick: () => updateProject({ [item.key]: Math.min(item.max, val + 2) }),
-												className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
-											})
-										]
+							].map((t) => {
+								const Icon = t.icon;
+								const active = panel === t.id;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setPanel(t.id),
+									"aria-label": t.label,
+									title: t.label,
+									className: `min-h-[50px] px-1 rounded-[12px] flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-transform active:translate-y-[1px] ${active ? "chip-active" : "btn-cushion !px-1"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+										className: "w-5 h-5 shrink-0",
+										style: { color: active ? "#D96500" : t.color }
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[10px] font-extrabold leading-none",
+										children: t.label
 									})]
-								}, item.key);
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-extrabold text-[#6C664C] mb-2",
-									children: "Fundo do Mosaico"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "grid grid-cols-5 gap-2 min-w-0",
-									children: BACKGROUND_PRESETS.map((preset) => {
-										const isSelected = project.background.type === preset.bg.type && project.background.colorA === preset.bg.colorA;
-										const bgCss = preset.bg.type === "gradient" && preset.bg.colorB ? `linear-gradient(135deg, ${preset.bg.colorA}, ${preset.bg.colorB})` : preset.bg.colorA;
+								}, t.id);
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
+						panel === "layout" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-4 min-w-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0",
+									children: MOSAIC_TEMPLATES.map((tpl) => {
+										const active = tpl.id === project.templateId;
 										return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
-											title: preset.name,
-											"aria-label": `Fundo ${preset.name}`,
-											onClick: () => updateProject({ background: { ...preset.bg } }),
-											className: `min-h-[44px] rounded-[12px] border-2 cursor-pointer transition-transform active:scale-95 ${isSelected ? "border-[#D96500] ring-2 ring-[#EE7800]/35" : "border-[#B9B28E]"}`,
-											style: { background: bgCss }
-										}, preset.id);
+											onClick: () => handleSelectTemplate(tpl),
+											"aria-label": tpl.name,
+											title: tpl.name,
+											className: `p-2 rounded-[14px] flex items-center justify-center shrink-0 cursor-pointer transition-transform active:scale-95 ${active ? "chip-active" : "chip-idle"}`,
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TemplateMiniGlyph, {
+												template: tpl,
+												active
+											})
+										}, tpl.id);
 									})
-								})]
-							})
-						]
-					}),
-					panel === "text" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-3.5 min-w-0",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-2 min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									type: "text",
-									value: newText,
-									onChange: (e) => setNewText(e.target.value),
-									onKeyDown: (e) => {
-										if (e.key === "Enter") handleAddTextOverlay();
-									},
-									placeholder: "Digite uma legenda...",
-									className: "input-tactile flex-1 min-w-0 w-0 text-sm font-bold"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									disabled: !newText.trim(),
-									onClick: handleAddTextOverlay,
-									"aria-label": "Adicionar texto",
-									className: "btn-primary !p-0 w-11 h-11 shrink-0",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-5 h-5" })
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "grid grid-cols-3 gap-1.5",
-								children: [
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-extrabold text-[#6C664C] mb-2",
+										children: "Proporção do Mosaico"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "grid grid-cols-5 gap-1.5 min-w-0",
+										children: ASPECT_RATIOS.map((r) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => updateProject({ aspectRatio: r.id }),
+											className: `min-h-[44px] flex flex-col items-center justify-center cursor-pointer ${project.aspectRatio === r.id ? "chip-active" : "chip-idle"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "font-mono-num text-xs font-bold leading-none",
+												children: r.label
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[10px] font-bold opacity-75 mt-0.5 leading-none",
+												children: r.sublabel
+											})]
+										}, r.id))
+									})]
+								})
+							]
+						}),
+						panel === "position" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-3.5 min-w-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-1.5 min-w-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => shiftSlotOrder(-1),
+												"aria-label": "Mover foto para posição anterior",
+												title: "Mover ordem para trás",
+												className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-5 h-5" })
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => setSwapSourceIdx(swapSourceIdx === selectedSlotIdx ? null : selectedSlotIdx),
+												"aria-label": "Trocar posição com outra célula",
+												title: "Trocar posição",
+												className: `min-h-[44px] px-3 rounded-[14px] flex items-center gap-1.5 text-xs font-extrabold cursor-pointer ${swapSourceIdx !== null ? "chip-active" : "btn-cushion"}`,
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowLeftRight, { className: "w-4 h-4 text-[#D96500] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "font-mono-num",
+													children: ["#", selectedSlotIdx + 1]
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => shiftSlotOrder(1),
+												"aria-label": "Mover foto para próxima posição",
+												title: "Mover ordem para frente",
+												className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-5 h-5" })
+											})
+										]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: shuffleSlots,
+										"aria-label": "Embaralhar ordem das fotos",
+										title: "Embaralhar ordem",
+										className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Shuffle, { className: "w-4 h-4 text-[#7C44B8]" })
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-4 gap-2 min-w-0",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											disabled: !activeSlotPhoto,
+											onClick: () => updateSlot(selectedSlotIdx, { rotation: (activeSlot.rotation + 90) % 360 }),
+											"aria-label": "Girar foto 90 graus",
+											title: "Girar 90°",
+											className: "btn-cushion !p-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCw, { className: "w-5 h-5 text-[#1D78B8]" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											disabled: !activeSlotPhoto,
+											onClick: () => updateSlot(selectedSlotIdx, { flipH: !activeSlot.flipH }),
+											"aria-label": "Espelhar horizontal",
+											title: "Espelhar H",
+											className: `min-h-[44px] flex items-center justify-center cursor-pointer ${activeSlot.flipH ? "chip-active" : "btn-cushion !p-0"}`,
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlipHorizontal2, { className: "w-5 h-5 text-[#16805A]" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											disabled: !activeSlotPhoto,
+											onClick: () => updateSlot(selectedSlotIdx, { flipV: !activeSlot.flipV }),
+											"aria-label": "Espelhar vertical",
+											title: "Espelhar V",
+											className: `min-h-[44px] flex items-center justify-center cursor-pointer ${activeSlot.flipV ? "chip-active" : "btn-cushion !p-0"}`,
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlipVertical2, { className: "w-5 h-5 text-[#C93B62]" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											disabled: !activeSlotPhoto,
+											onClick: () => updateSlot(selectedSlotIdx, {
+												photoId: null,
+												zoom: 1,
+												offsetX: 0,
+												offsetY: 0,
+												rotation: 0,
+												flipH: false,
+												flipV: false
+											}),
+											"aria-label": "Limpar célula",
+											title: "Limpar célula",
+											className: "btn-cushion !p-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-5 h-5 text-[#C93B62]" })
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "surface-inset p-3 space-y-2 min-w-0",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between text-xs font-extrabold",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["Zoom na célula #", selectedSlotIdx + 1] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono-num text-[#9A3412]",
+												children: [Math.round(activeSlot.zoom * 100), "%"]
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													disabled: !activeSlotPhoto,
+													"aria-label": "Diminuir zoom",
+													onClick: () => updateSlot(selectedSlotIdx, { zoom: Math.max(1, Number((activeSlot.zoom - .1).toFixed(2))) }),
+													className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-4 h-4" })
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "range",
+													min: 1,
+													max: 2.6,
+													step: .05,
+													disabled: !activeSlotPhoto,
+													value: activeSlot.zoom,
+													onChange: (e) => updateSlot(selectedSlotIdx, { zoom: Number(e.target.value) }),
+													className: "flex-1 min-w-0 w-0 slider-tactile"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													disabled: !activeSlotPhoto,
+													"aria-label": "Aumentar zoom",
+													onClick: () => updateSlot(selectedSlotIdx, { zoom: Math.min(2.6, Number((activeSlot.zoom + .1).toFixed(2))) }),
+													className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
+												})
+											]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-[11px] font-bold text-[#6C664C]",
+											children: "Arraste a foto no mosaico para enquadrar ou toque em Trocar para mudar de lugar."
+										})
+									]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-2 gap-2 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => onOpenPhotoPicker(selectedSlotIdx),
+										className: "btn-cushion text-xs",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImagePlus, { className: "w-4 h-4 text-[#1D78B8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Trocar Foto" })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										disabled: !activeSlotPhoto,
+										onClick: () => {
+											if (activeSlotPhoto) onEditPhoto(activeSlotPhoto.id);
+										},
+										className: "btn-primary text-xs",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Editar Foto" })]
+									})]
+								})
+							]
+						}),
+						panel === "frame" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-3 min-w-0",
+							children: [
+								[
 									{
-										id: "rounded",
-										label: "Redonda"
+										key: "gap",
+										label: "Espaçamento",
+										min: 0,
+										max: 28
 									},
 									{
-										id: "bold",
-										label: "Forte"
+										key: "padding",
+										label: "Margem Externa",
+										min: 0,
+										max: 32
 									},
 									{
-										id: "mono",
-										label: "Mono"
+										key: "radius",
+										label: "Arredondamento",
+										min: 0,
+										max: 32
 									}
-								].map((f) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								].map((item) => {
+									const val = project[item.key];
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "surface-inset p-3 space-y-2 min-w-0",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between text-xs font-extrabold",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono-num text-[#9A3412]",
+												children: [val, "px"]
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													"aria-label": `Diminuir ${item.label}`,
+													onClick: () => updateProject({ [item.key]: Math.max(item.min, val - 2) }),
+													className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-4 h-4" })
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+													type: "range",
+													min: item.min,
+													max: item.max,
+													value: val,
+													onChange: (e) => updateProject({ [item.key]: Number(e.target.value) }),
+													className: "flex-1 min-w-0 w-0 slider-tactile"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+													type: "button",
+													"aria-label": `Aumentar ${item.label}`,
+													onClick: () => updateProject({ [item.key]: Math.min(item.max, val + 2) }),
+													className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
+												})
+											]
+										})]
+									}, item.key);
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-extrabold text-[#6C664C] mb-2",
+										children: "Fundo do Mosaico"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0",
+										children: BACKGROUND_PRESETS.map((preset) => {
+											const isSelected = project.background.type === preset.bg.type && project.background.colorA === preset.bg.colorA;
+											const bgCss = preset.bg.type === "gradient" && preset.bg.colorB ? `linear-gradient(135deg, ${preset.bg.colorA}, ${preset.bg.colorB})` : preset.bg.colorA;
+											return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												title: preset.name,
+												"aria-label": `Fundo ${preset.name}`,
+												onClick: () => updateProject({ background: { ...preset.bg } }),
+												className: `w-11 h-11 shrink-0 rounded-[12px] border-2 cursor-pointer transition-transform active:scale-95 ${isSelected ? "border-[#D96500] ring-2 ring-[#EE7800]/35" : "border-[#B9B28E]"}`,
+												style: { background: bgCss }
+											}, preset.id);
+										})
+									})]
+								})
+							]
+						}),
+						panel === "text" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-3.5 min-w-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-2 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+										type: "text",
+										value: newText,
+										onChange: (e) => setNewText(e.target.value),
+										onKeyDown: (e) => {
+											if (e.key === "Enter") handleAddTextOverlay();
+										},
+										placeholder: "Digite uma legenda...",
+										className: "input-tactile flex-1 min-w-0 w-0 text-sm font-bold"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										disabled: !newText.trim(),
+										onClick: handleAddTextOverlay,
+										"aria-label": "Adicionar texto",
+										className: "btn-primary !p-0 w-11 h-11 shrink-0",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-5 h-5" })
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "grid grid-cols-3 gap-1.5",
+									children: [
+										{
+											id: "rounded",
+											label: "Redonda"
+										},
+										{
+											id: "bold",
+											label: "Forte"
+										},
+										{
+											id: "mono",
+											label: "Mono"
+										}
+									].map((f) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => {
+											setNewTextFont(f.id);
+											if (activeOverlay?.type === "text") updateOverlay(activeOverlay.id, { fontStyle: f.id });
+										},
+										className: `min-h-[44px] text-xs font-extrabold cursor-pointer ${(activeOverlay?.type === "text" ? activeOverlay.fontStyle : newTextFont) === f.id ? "chip-active" : "chip-idle"}`,
+										children: f.label
+									}, f.id))
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-2 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-extrabold text-[#6C664C]",
+										children: "Cor do texto"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0",
+										children: TEXT_COLORS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											"aria-label": `Cor ${c}`,
+											onClick: () => {
+												setNewTextColor(c);
+												if (activeOverlay?.type === "text") updateOverlay(activeOverlay.id, { textColor: c });
+											},
+											className: `w-11 h-11 shrink-0 rounded-[10px] border-2 cursor-pointer transition-transform active:scale-95 ${(activeOverlay?.type === "text" ? activeOverlay.textColor : newTextColor) === c ? "border-[#D96500] ring-2 ring-[#EE7800]/35" : "border-[#B9B28E]"}`,
+											style: { backgroundColor: c }
+										}, c))
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "space-y-2 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-extrabold text-[#6C664C]",
+										children: "Fundo da etiqueta"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0",
+										children: TEXT_BGS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											"aria-label": `Fundo ${c}`,
+											onClick: () => {
+												setNewTextBg(c);
+												if (activeOverlay?.type === "text") updateOverlay(activeOverlay.id, { bgColor: c });
+											},
+											className: `w-11 h-11 shrink-0 rounded-[10px] border-2 cursor-pointer text-[10px] font-bold flex items-center justify-center transition-transform active:scale-95 ${(activeOverlay?.type === "text" ? activeOverlay.bgColor : newTextBg) === c ? "border-[#D96500] ring-2 ring-[#EE7800]/35" : "border-[#B9B28E]"}`,
+											style: { backgroundColor: c === "transparent" ? "#EFE7A3" : c },
+											children: c === "transparent" ? "Sem" : ""
+										}, c))
+									})]
+								}),
+								activeOverlay && activeOverlay.type === "text" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "surface-inset p-3 space-y-2.5 min-w-0",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "text-xs font-extrabold truncate",
+												children: [
+													"Editando: \"",
+													activeOverlay.text,
+													"\""
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => removeOverlay(activeOverlay.id),
+												"aria-label": "Remover texto",
+												className: "btn-cushion !p-0 w-10 h-10 shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4 text-[#C93B62]" })
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[11px] font-bold w-14 shrink-0",
+												children: "Tamanho"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "range",
+												min: .6,
+												max: 2.2,
+												step: .05,
+												value: activeOverlay.scale,
+												onChange: (e) => updateOverlay(activeOverlay.id, { scale: Number(e.target.value) }),
+												className: "flex-1 min-w-0 w-0 slider-tactile"
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 min-w-0",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[11px] font-bold w-14 shrink-0",
+												children: "Giro"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "range",
+												min: -40,
+												max: 40,
+												step: 1,
+												value: activeOverlay.rotation,
+												onChange: (e) => updateOverlay(activeOverlay.id, { rotation: Number(e.target.value) }),
+												className: "flex-1 min-w-0 w-0 slider-tactile"
+											})]
+										})
+									]
+								})
+							]
+						}),
+						panel === "stickers" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-3.5 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0",
+								children: STICKER_CATALOG.map((stk) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
-									onClick: () => {
-										setNewTextFont(f.id);
-										if (activeOverlay?.type === "text") updateOverlay(activeOverlay.id, { fontStyle: f.id });
-									},
-									className: `min-h-[44px] text-xs font-extrabold cursor-pointer ${(activeOverlay?.type === "text" ? activeOverlay.fontStyle : newTextFont) === f.id ? "chip-active" : "chip-idle"}`,
-									children: f.label
-								}, f.id))
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-extrabold text-[#6C664C]",
-									children: "Cor do texto"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "flex items-center gap-2 flex-wrap",
-									children: TEXT_COLORS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										"aria-label": `Cor ${c}`,
-										onClick: () => {
-											setNewTextColor(c);
-											if (activeOverlay?.type === "text") updateOverlay(activeOverlay.id, { textColor: c });
-										},
-										className: `w-10 h-10 rounded-[10px] border-2 cursor-pointer ${(activeOverlay?.type === "text" ? activeOverlay.textColor : newTextColor) === c ? "border-[#D96500] scale-105" : "border-[#B9B28E]"}`,
-										style: { backgroundColor: c }
-									}, c))
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "space-y-2",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-xs font-extrabold text-[#6C664C]",
-									children: "Fundo da etiqueta"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "flex items-center gap-2 flex-wrap",
-									children: TEXT_BGS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										"aria-label": `Fundo ${c}`,
-										onClick: () => {
-											setNewTextBg(c);
-											if (activeOverlay?.type === "text") updateOverlay(activeOverlay.id, { bgColor: c });
-										},
-										className: `w-10 h-10 rounded-[10px] border-2 cursor-pointer text-[10px] font-bold flex items-center justify-center ${(activeOverlay?.type === "text" ? activeOverlay.bgColor : newTextBg) === c ? "border-[#D96500] scale-105" : "border-[#B9B28E]"}`,
-										style: { backgroundColor: c === "transparent" ? "#EFE7A3" : c },
-										children: c === "transparent" ? "Sem" : ""
-									}, c))
-								})]
-							}),
-							activeOverlay && activeOverlay.type === "text" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									onClick: () => handleAddStickerOverlay(stk.id),
+									"aria-label": `Adicionar adesivo ${stk.label}`,
+									title: stk.label,
+									className: "chip-idle p-2 w-14 h-14 shrink-0 flex items-center justify-center cursor-pointer transition-transform active:scale-95",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StickerSvg, {
+										stickerId: stk.id,
+										size: 38
+									})
+								}, stk.id))
+							}), activeOverlay && activeOverlay.type === "sticker" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "surface-inset p-3 space-y-2.5 min-w-0",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center justify-between gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "text-xs font-extrabold truncate",
-											children: [
-												"Editando: \"",
-												activeOverlay.text,
-												"\""
-											]
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-xs font-extrabold",
+											children: "Adesivo selecionado"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
 											onClick: () => removeOverlay(activeOverlay.id),
-											"aria-label": "Remover texto",
+											"aria-label": "Remover adesivo",
 											className: "btn-cushion !p-0 w-10 h-10 shrink-0",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4 text-[#C93B62]" })
 										})]
@@ -16889,11 +16841,11 @@ var MosaicStudio = ({ project, photos, onChangeProject, onSaveProjectSnapshot, o
 										className: "flex items-center gap-2 min-w-0",
 										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 											className: "text-[11px] font-bold w-14 shrink-0",
-											children: "Tamanho"
+											children: "Escala"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 											type: "range",
-											min: .6,
-											max: 2.2,
+											min: .5,
+											max: 2.4,
 											step: .05,
 											value: activeOverlay.scale,
 											onChange: (e) => updateOverlay(activeOverlay.id, { scale: Number(e.target.value) }),
@@ -16907,8 +16859,8 @@ var MosaicStudio = ({ project, photos, onChangeProject, onSaveProjectSnapshot, o
 											children: "Giro"
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 											type: "range",
-											min: -40,
-											max: 40,
+											min: -45,
+											max: 45,
 											step: 1,
 											value: activeOverlay.rotation,
 											onChange: (e) => updateOverlay(activeOverlay.id, { rotation: Number(e.target.value) }),
@@ -16916,78 +16868,67 @@ var MosaicStudio = ({ project, photos, onChangeProject, onSaveProjectSnapshot, o
 										})]
 									})
 								]
-							})
-						]
-					}),
-					panel === "stickers" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-3.5 min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "grid grid-cols-4 gap-2 min-w-0",
-							children: STICKER_CATALOG.map((stk) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => handleAddStickerOverlay(stk.id),
-								"aria-label": `Adicionar adesivo ${stk.label}`,
-								title: stk.label,
-								className: "chip-idle p-2 flex flex-col items-center justify-center gap-1 cursor-pointer transition-transform active:scale-95",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(StickerSvg, {
-									stickerId: stk.id,
-									size: 38
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[10px] font-bold truncate w-full text-center",
-									children: stk.label
-								})]
-							}, stk.id))
-						}), activeOverlay && activeOverlay.type === "sticker" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "surface-inset p-3 space-y-2.5 min-w-0",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between gap-2",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-xs font-extrabold",
-										children: "Adesivo selecionado"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => removeOverlay(activeOverlay.id),
-										"aria-label": "Remover adesivo",
-										className: "btn-cushion !p-0 w-10 h-10 shrink-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4 text-[#C93B62]" })
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-2 min-w-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[11px] font-bold w-14 shrink-0",
-										children: "Escala"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "range",
-										min: .5,
-										max: 2.4,
-										step: .05,
-										value: activeOverlay.scale,
-										onChange: (e) => updateOverlay(activeOverlay.id, { scale: Number(e.target.value) }),
-										className: "flex-1 min-w-0 w-0 slider-tactile"
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-2 min-w-0",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[11px] font-bold w-14 shrink-0",
-										children: "Giro"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "range",
-										min: -45,
-										max: 45,
-										step: 1,
-										value: activeOverlay.rotation,
-										onChange: (e) => updateOverlay(activeOverlay.id, { rotation: Number(e.target.value) }),
-										className: "flex-1 min-w-0 w-0 slider-tactile"
-									})]
-								})
-							]
-						})]
-					})
-				]
-			})]
+							})]
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "surface-card p-2.5 sm:p-3 flex items-center gap-2 min-w-0 lg:col-start-1 lg:row-start-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "text",
+							value: project.title,
+							onChange: (e) => updateProject({ title: e.target.value }),
+							"aria-label": "Nome do mosaico",
+							placeholder: "Nome do mosaico...",
+							className: "input-tactile flex-1 min-w-0 w-0 text-sm font-extrabold"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							ref: multiUploadRef,
+							type: "file",
+							accept: "image/*",
+							multiple: true,
+							className: "hidden",
+							onChange: handleMultiFileUpload
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => multiUploadRef.current?.click(),
+							"aria-label": "Carregar várias fotos para o mosaico",
+							title: "Carregar fotos",
+							className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-5 h-5 text-[#1D78B8]" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onCreateNewProject,
+							"aria-label": "Novo mosaico",
+							title: "Novo mosaico",
+							className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-5 h-5 text-[#16805A]" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onSaveProjectSnapshot,
+							"aria-label": "Salvar mosaico",
+							title: "Salvar",
+							className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Save, { className: "w-5 h-5 text-[#7C44B8]" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: onOpenExport,
+							"aria-label": "Exportar imagem PNG ou JPG",
+							title: "Exportar PNG / JPG",
+							className: "btn-primary !px-3 shrink-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "w-5 h-5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "hidden sm:inline text-xs",
+								children: "Exportar"
+							})]
+						})
+					]
+				})
+			]
 		})
 	});
 };
@@ -17189,355 +17130,353 @@ var PhotoEditor = ({ photos, selectedPhotoId, onSelectPhoto, onUpdatePhotoEdits,
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		className: "pt-8 max-w-7xl mx-auto px-3 sm:px-6 min-w-0",
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] gap-4 sm:gap-6 items-start min-w-0",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "space-y-4 min-w-0",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "surface-card p-3 flex items-center justify-between gap-2 min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-								className: "text-sm sm:text-base font-extrabold text-[#4A4634] truncate",
-								children: activePhoto.name
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "text-xs font-bold text-[#6C664C] font-mono-num",
-								children: [
-									activePhoto.width,
-									"×",
-									activePhoto.height
-								]
-							})]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-1.5 shrink-0",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => setShowOriginal((v) => !v),
-									"aria-label": "Comparar antes e depois",
-									title: "Antes / Depois",
-									className: `min-w-[44px] min-h-[44px] px-2.5 rounded-[14px] flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer ${showOriginal ? "chip-active" : "btn-cushion"}`,
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hidden sm:inline",
-										children: showOriginal ? "Original" : "Antes"
-									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => setDraft({ ...DEFAULT_PHOTO_EDITS }),
-									"aria-label": "Restaurar ajustes",
-									title: "Restaurar",
-									className: "btn-cushion !p-0 w-11 h-11",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									type: "button",
-									onClick: () => onUpdatePhotoEdits(activePhoto.id, draft),
-									"aria-label": "Aplicar edição na foto",
-									title: "Salvar na foto",
-									className: "btn-primary !px-3 text-xs",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "hidden sm:inline",
-										children: "Salvar"
-									})]
-								})
-							]
-						})]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "surface-card p-3 sm:p-4 flex items-center justify-center min-w-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "w-full max-w-[460px] surface-inset overflow-hidden relative flex items-center justify-center",
-							style: { aspectRatio: aspectDef?.aspect || "1 / 1" },
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								src: activePhoto.src,
-								alt: activePhoto.name,
-								className: "w-full h-full object-cover transition-transform duration-150 select-none",
-								style: {
-									filter: previewFilter,
-									transform: previewTransform
-								}
-							}), showOriginal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "absolute top-3 left-3 px-2.5 py-1 rounded-[10px] bg-[#4A4634]/80 text-white text-xs font-bold",
-								children: "Original"
-							})]
-						})
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "surface-card p-3 min-w-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "flex items-center gap-2 overflow-x-auto pb-1 min-w-0",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-									ref: fileInputRef,
-									type: "file",
-									accept: "image/*",
-									className: "hidden",
-									onChange: handleUpload
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => fileInputRef.current?.click(),
-									"aria-label": "Importar nova foto",
-									title: "Importar foto",
-									className: "btn-cushion !p-0 w-14 h-14 shrink-0 flex flex-col items-center justify-center",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-5 h-5 text-[#1D78B8]" })
-								}),
-								photos.slice(0, 12).map((p) => {
-									const isSelected = p.id === activePhoto.id;
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => onSelectPhoto(p.id),
-										"aria-label": p.name,
-										className: `w-14 h-14 rounded-[12px] overflow-hidden border-2 shrink-0 cursor-pointer transition-transform active:scale-95 ${isSelected ? "border-[#D96500] ring-2 ring-[#EE7800]/30" : "border-[#B9B28E]"}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-											src: p.thumbnail,
-											alt: p.name,
-											className: "w-full h-full object-cover",
-											style: { filter: buildCssFilter(p.edits) }
-										})
-									}, p.id);
-								})
-							]
-						})
-					})
-				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "surface-card p-4 space-y-4 min-w-0",
-				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-3 gap-2 min-w-0",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => setTool("filters"),
-								"aria-label": "Filtros",
-								className: `min-h-[46px] px-2 rounded-[12px] flex items-center justify-center gap-1.5 text-xs font-extrabold cursor-pointer ${tool === "filters" ? "chip-active" : "btn-cushion"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4 text-[#D96500] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Filtros" })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => setTool("adjust"),
-								"aria-label": "Luz e Cor",
-								className: `min-h-[46px] px-2 rounded-[12px] flex items-center justify-center gap-1.5 text-xs font-extrabold cursor-pointer ${tool === "adjust" ? "chip-active" : "btn-cushion"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersVertical, { className: "w-4 h-4 text-[#1D78B8] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cor" })]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => setTool("crop"),
-								"aria-label": "Recorte e Giro",
-								className: `min-h-[46px] px-2 rounded-[12px] flex items-center justify-center gap-1.5 text-xs font-extrabold cursor-pointer ${tool === "crop" ? "chip-active" : "btn-cushion"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Crop, { className: "w-4 h-4 text-[#16805A] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Recorte" })]
-							})
-						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
-					tool === "filters" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "grid grid-cols-4 gap-2 min-w-0",
-						children: PHOTO_FILTERS.map((f) => {
-							const active = draft.filter === f.id;
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => patchDraft({ filter: f.id }),
-								className: `p-1.5 rounded-[12px] flex flex-col items-center gap-1 cursor-pointer min-w-0 ${active ? "chip-active" : "chip-idle"}`,
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-									className: "w-full aspect-square rounded-[8px] overflow-hidden border border-[#B9B28E]/60",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-										src: activePhoto.thumbnail,
-										alt: f.name,
-										className: "w-full h-full object-cover",
-										style: { filter: f.css || "none" }
-									})
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-									className: "text-[11px] font-bold truncate w-full text-center",
-									children: f.name
-								})]
-							}, f.id);
-						})
-					}),
-					tool === "adjust" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "space-y-3 min-w-0",
-						children: [
-							{
-								key: "brightness",
-								label: "Brilho",
-								min: 50,
-								max: 150,
-								unit: "%"
-							},
-							{
-								key: "contrast",
-								label: "Contraste",
-								min: 50,
-								max: 150,
-								unit: "%"
-							},
-							{
-								key: "saturation",
-								label: "Saturação",
-								min: 0,
-								max: 200,
-								unit: "%"
-							},
-							{
-								key: "warmth",
-								label: "Temperatura",
-								min: -50,
-								max: 50,
-								unit: ""
+			className: "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] gap-3.5 sm:gap-5 items-start min-w-0",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "surface-card p-2.5 sm:p-4 flex items-center justify-center min-w-0 lg:col-start-1 lg:row-start-1",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: `w-full surface-inset overflow-hidden relative flex items-center justify-center ${draft.cropRatio === "4:5" ? "max-w-[250px] sm:max-w-[360px]" : "max-w-[300px] sm:max-w-[430px]"}`,
+						style: { aspectRatio: aspectDef?.aspect || "1 / 1" },
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: activePhoto.src,
+							alt: activePhoto.name,
+							className: "w-full h-full object-cover transition-transform duration-150 select-none",
+							style: {
+								filter: previewFilter,
+								transform: previewTransform
 							}
-						].map((item) => {
-							const val = draft[item.key];
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "surface-inset p-3 space-y-2 min-w-0",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center justify-between text-xs font-extrabold",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-										className: "font-mono-num text-[#9A3412]",
-										children: [val > 0 && item.key === "warmth" ? `+${val}` : val, item.unit]
+						}), showOriginal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "absolute top-3 left-3 px-2.5 py-1 rounded-[10px] bg-[#4A4634]/80 text-white text-xs font-bold",
+							children: "Original"
+						})]
+					})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "surface-card p-3.5 sm:p-4 space-y-4 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-3",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-3 gap-2 min-w-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setTool("filters"),
+									"aria-label": "Filtros",
+									className: `min-h-[46px] px-2 rounded-[12px] flex items-center justify-center gap-1.5 text-xs font-extrabold cursor-pointer ${tool === "filters" ? "chip-active" : "btn-cushion"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-4 h-4 text-[#D96500] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Filtros" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setTool("adjust"),
+									"aria-label": "Luz e Cor",
+									className: `min-h-[46px] px-2 rounded-[12px] flex items-center justify-center gap-1.5 text-xs font-extrabold cursor-pointer ${tool === "adjust" ? "chip-active" : "btn-cushion"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersVertical, { className: "w-4 h-4 text-[#1D78B8] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Cor" })]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setTool("crop"),
+									"aria-label": "Recorte e Giro",
+									className: `min-h-[46px] px-2 rounded-[12px] flex items-center justify-center gap-1.5 text-xs font-extrabold cursor-pointer ${tool === "crop" ? "chip-active" : "btn-cushion"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Crop, { className: "w-4 h-4 text-[#16805A] shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Recorte" })]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
+						tool === "filters" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0",
+							children: PHOTO_FILTERS.map((f) => {
+								const active = draft.filter === f.id;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => patchDraft({ filter: f.id }),
+									className: `p-1.5 w-[74px] shrink-0 rounded-[12px] flex flex-col items-center gap-1 cursor-pointer transition-transform active:scale-95 ${active ? "chip-active" : "chip-idle"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "w-full aspect-square rounded-[8px] overflow-hidden border border-[#B9B28E]/60",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+											src: activePhoto.thumbnail,
+											alt: f.name,
+											className: "w-full h-full object-cover",
+											style: { filter: f.css || "none" }
+										})
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] font-bold truncate w-full text-center",
+										children: f.name
 									})]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "flex items-center gap-2 min-w-0",
+								}, f.id);
+							})
+						}),
+						tool === "adjust" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "space-y-3 min-w-0",
+							children: [
+								{
+									key: "brightness",
+									label: "Brilho",
+									min: 50,
+									max: 150,
+									unit: "%"
+								},
+								{
+									key: "contrast",
+									label: "Contraste",
+									min: 50,
+									max: 150,
+									unit: "%"
+								},
+								{
+									key: "saturation",
+									label: "Saturação",
+									min: 0,
+									max: 200,
+									unit: "%"
+								},
+								{
+									key: "warmth",
+									label: "Temperatura",
+									min: -50,
+									max: 50,
+									unit: ""
+								}
+							].map((item) => {
+								const val = draft[item.key];
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "surface-inset p-3 space-y-2 min-w-0",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center justify-between text-xs font-extrabold",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: item.label }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "font-mono-num text-[#9A3412]",
+											children: [val > 0 && item.key === "warmth" ? `+${val}` : val, item.unit]
+										})]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2 min-w-0",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												"aria-label": `Diminuir ${item.label}`,
+												onClick: () => patchDraft({ [item.key]: Math.max(item.min, val - 5) }),
+												className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-4 h-4" })
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+												type: "range",
+												min: item.min,
+												max: item.max,
+												value: val,
+												onChange: (e) => patchDraft({ [item.key]: Number(e.target.value) }),
+												className: "flex-1 min-w-0 w-0 slider-tactile"
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												"aria-label": `Aumentar ${item.label}`,
+												onClick: () => patchDraft({ [item.key]: Math.min(item.max, val + 5) }),
+												className: "btn-cushion !p-0 w-11 h-11 shrink-0",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
+											})
+										]
+									})]
+								}, item.key);
+							})
+						}),
+						tool === "crop" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-3 min-w-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs font-extrabold text-[#6C664C] mb-2",
+									children: "Proporção de recorte"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "grid grid-cols-5 gap-1.5 min-w-0",
+									children: CROP_RATIOS.map((cr) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => patchDraft({ cropRatio: cr.id }),
+										className: `min-h-[44px] font-mono-num text-xs font-bold cursor-pointer ${draft.cropRatio === cr.id ? "chip-active" : "chip-idle"}`,
+										children: cr.label
+									}, cr.id))
+								})] }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "grid grid-cols-4 gap-2 min-w-0",
 									children: [
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
-											"aria-label": `Diminuir ${item.label}`,
-											onClick: () => patchDraft({ [item.key]: Math.max(item.min, val - 5) }),
-											className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Minus, { className: "w-4 h-4" })
-										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-											type: "range",
-											min: item.min,
-											max: item.max,
-											value: val,
-											onChange: (e) => patchDraft({ [item.key]: Number(e.target.value) }),
-											className: "flex-1 min-w-0 w-0 slider-tactile"
+											onClick: () => patchDraft({ rotation: (draft.rotation - 90 + 540) % 360 - 180 }),
+											"aria-label": "Girar 90 graus à esquerda",
+											title: "Girar -90°",
+											className: "btn-cushion !p-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-5 h-5 text-[#1D78B8]" })
 										}),
 										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
-											"aria-label": `Aumentar ${item.label}`,
-											onClick: () => patchDraft({ [item.key]: Math.min(item.max, val + 5) }),
-											className: "btn-cushion !p-0 w-11 h-11 shrink-0",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { className: "w-4 h-4" })
+											onClick: () => patchDraft({ rotation: (draft.rotation + 90 + 540) % 360 - 180 }),
+											"aria-label": "Girar 90 graus à direita",
+											title: "Girar +90°",
+											className: "btn-cushion !p-0",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCw, { className: "w-5 h-5 text-[#1D78B8]" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => patchDraft({ flipH: !draft.flipH }),
+											"aria-label": "Espelhar horizontalmente",
+											title: "Espelhar horizontal",
+											className: `min-h-[44px] flex items-center justify-center cursor-pointer ${draft.flipH ? "chip-active" : "btn-cushion !p-0"}`,
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlipHorizontal2, { className: "w-5 h-5 text-[#16805A]" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => patchDraft({ flipV: !draft.flipV }),
+											"aria-label": "Espelhar verticalmente",
+											title: "Espelhar vertical",
+											className: `min-h-[44px] flex items-center justify-center cursor-pointer ${draft.flipV ? "chip-active" : "btn-cushion !p-0"}`,
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlipVertical2, { className: "w-5 h-5 text-[#C93B62]" })
 										})
 									]
-								})]
-							}, item.key);
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "surface-inset p-3 space-y-2.5 min-w-0",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between text-xs font-extrabold",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Zoom de recorte" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono-num text-[#9A3412]",
+												children: [Math.round(draft.cropZoom * 100), "%"]
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "range",
+											min: 1,
+											max: 2.4,
+											step: .05,
+											value: draft.cropZoom,
+											onChange: (e) => patchDraft({ cropZoom: Number(e.target.value) }),
+											className: "w-full slider-tactile"
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center justify-between text-xs font-extrabold pt-1",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Inclinação" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+												className: "font-mono-num text-[#9A3412]",
+												children: [draft.rotation, "°"]
+											})]
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+											type: "range",
+											min: -180,
+											max: 180,
+											step: 1,
+											value: draft.rotation,
+											onChange: (e) => patchDraft({ rotation: Number(e.target.value) }),
+											className: "w-full slider-tactile"
+										})
+									]
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "grid grid-cols-2 gap-2.5 min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: savingCopy,
+								onClick: handleSaveCopy,
+								className: "btn-cushion text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-4 h-4 text-[#7C44B8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: savingCopy ? "Salvando..." : "Nova Cópia" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									onUpdatePhotoEdits(activePhoto.id, draft);
+									onSendToMosaic(activePhoto.id);
+								},
+								className: "btn-primary text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutGrid, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "No Mosaico" })]
+							})]
 						})
-					}),
-					tool === "crop" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "space-y-3 min-w-0",
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "surface-card p-3 flex items-center justify-between gap-2 min-w-0 lg:col-start-1 lg:row-start-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-sm sm:text-base font-extrabold text-[#4A4634] truncate",
+							children: activePhoto.name
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							className: "text-xs font-bold text-[#6C664C] font-mono-num",
+							children: [
+								activePhoto.width,
+								"×",
+								activePhoto.height
+							]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-1.5 shrink-0",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs font-extrabold text-[#6C664C] mb-2",
-								children: "Proporção de recorte"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "grid grid-cols-5 gap-1.5 min-w-0",
-								children: CROP_RATIOS.map((cr) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => patchDraft({ cropRatio: cr.id }),
-									className: `min-h-[44px] font-mono-num text-xs font-bold cursor-pointer ${draft.cropRatio === cr.id ? "chip-active" : "chip-idle"}`,
-									children: cr.label
-								}, cr.id))
-							})] }),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "grid grid-cols-4 gap-2 min-w-0",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => patchDraft({ rotation: (draft.rotation - 90 + 540) % 360 - 180 }),
-										"aria-label": "Girar 90 graus à esquerda",
-										title: "Girar -90°",
-										className: "btn-cushion !p-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-5 h-5 text-[#1D78B8]" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => patchDraft({ rotation: (draft.rotation + 90 + 540) % 360 - 180 }),
-										"aria-label": "Girar 90 graus à direita",
-										title: "Girar +90°",
-										className: "btn-cushion !p-0",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCw, { className: "w-5 h-5 text-[#1D78B8]" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => patchDraft({ flipH: !draft.flipH }),
-										"aria-label": "Espelhar horizontalmente",
-										title: "Espelhar horizontal",
-										className: `min-h-[44px] flex items-center justify-center cursor-pointer ${draft.flipH ? "chip-active" : "btn-cushion !p-0"}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlipHorizontal2, { className: "w-5 h-5 text-[#16805A]" })
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-										type: "button",
-										onClick: () => patchDraft({ flipV: !draft.flipV }),
-										"aria-label": "Espelhar verticalmente",
-										title: "Espelhar vertical",
-										className: `min-h-[44px] flex items-center justify-center cursor-pointer ${draft.flipV ? "chip-active" : "btn-cushion !p-0"}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlipVertical2, { className: "w-5 h-5 text-[#C93B62]" })
-									})
-								]
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setShowOriginal((v) => !v),
+								"aria-label": "Comparar antes e depois",
+								title: "Antes / Depois",
+								className: `min-w-[44px] min-h-[44px] px-2.5 rounded-[14px] flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer ${showOriginal ? "chip-active" : "btn-cushion"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "hidden sm:inline",
+									children: showOriginal ? "Original" : "Antes"
+								})]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "surface-inset p-3 space-y-2.5 min-w-0",
-								children: [
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center justify-between text-xs font-extrabold",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Zoom de recorte" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "font-mono-num text-[#9A3412]",
-											children: [Math.round(draft.cropZoom * 100), "%"]
-										})]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "range",
-										min: 1,
-										max: 2.4,
-										step: .05,
-										value: draft.cropZoom,
-										onChange: (e) => patchDraft({ cropZoom: Number(e.target.value) }),
-										className: "w-full slider-tactile"
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-										className: "flex items-center justify-between text-xs font-extrabold pt-1",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Inclinação" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "font-mono-num text-[#9A3412]",
-											children: [draft.rotation, "°"]
-										})]
-									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
-										type: "range",
-										min: -180,
-										max: 180,
-										step: 1,
-										value: draft.rotation,
-										onChange: (e) => patchDraft({ rotation: Number(e.target.value) }),
-										className: "w-full slider-tactile"
-									})
-								]
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setDraft({ ...DEFAULT_PHOTO_EDITS }),
+								"aria-label": "Restaurar ajustes",
+								title: "Restaurar",
+								className: "btn-cushion !p-0 w-11 h-11",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => onUpdatePhotoEdits(activePhoto.id, draft),
+								"aria-label": "Aplicar edição na foto",
+								title: "Salvar na foto",
+								className: "btn-primary !px-3 text-xs",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "hidden sm:inline",
+									children: "Salvar"
+								})]
 							})
 						]
-					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "divider-dotted" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-2 gap-2.5 min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							disabled: savingCopy,
-							onClick: handleSaveCopy,
-							className: "btn-cushion text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-4 h-4 text-[#7C44B8]" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: savingCopy ? "Salvando..." : "Nova Cópia" })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-							type: "button",
-							onClick: () => {
-								onUpdatePhotoEdits(activePhoto.id, draft);
-								onSendToMosaic(activePhoto.id);
-							},
-							className: "btn-primary text-xs",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutGrid, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "No Mosaico" })]
-						})]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "surface-card p-3 min-w-0 lg:col-start-1 lg:row-start-3",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 overflow-x-auto pb-1 min-w-0",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								ref: fileInputRef,
+								type: "file",
+								accept: "image/*",
+								className: "hidden",
+								onChange: handleUpload
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => fileInputRef.current?.click(),
+								"aria-label": "Importar nova foto",
+								title: "Importar foto",
+								className: "btn-cushion !p-0 w-14 h-14 shrink-0 flex flex-col items-center justify-center",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Upload, { className: "w-5 h-5 text-[#1D78B8]" })
+							}),
+							photos.slice(0, 12).map((p) => {
+								const isSelected = p.id === activePhoto.id;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => onSelectPhoto(p.id),
+									"aria-label": p.name,
+									className: `w-14 h-14 rounded-[12px] overflow-hidden border-2 shrink-0 cursor-pointer transition-transform active:scale-95 ${isSelected ? "border-[#D96500] ring-2 ring-[#EE7800]/30" : "border-[#B9B28E]"}`,
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										src: p.thumbnail,
+										alt: p.name,
+										className: "w-full h-full object-cover",
+										style: { filter: buildCssFilter(p.edits) }
+									})
+								}, p.id);
+							})
+						]
 					})
-				]
-			})]
+				})
+			]
 		})
 	});
 };

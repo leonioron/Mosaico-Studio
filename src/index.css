@@ -256,6 +256,31 @@ input[type='range'].slider-tactile::-moz-range-thumb {
   animation-delay: 0.3s;
 }
 
+/* Horizontal scroll strip for compact single-row selectors */
+.scroll-strip {
+  scrollbar-width: thin;
+  scrollbar-color: #B9B28E #E2DA9B;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-strip::-webkit-scrollbar {
+  height: 7px;
+}
+
+.scroll-strip::-webkit-scrollbar-track {
+  background: #E2DA9B;
+  border-radius: 999px;
+}
+
+.scroll-strip::-webkit-scrollbar-thumb {
+  background: #ABA37D;
+  border-radius: 999px;
+}
+
+.scroll-strip::-webkit-scrollbar-thumb:hover {
+  background: #D96500;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .loader-dot {
     animation: none;

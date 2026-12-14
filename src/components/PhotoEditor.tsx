@@ -125,130 +125,38 @@ export const PhotoEditor: React.FC<PhotoEditorProps> = ({
 
   return (
     <section className="pt-8 max-w-7xl mx-auto px-3 sm:px-6 min-w-0">
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] gap-4 sm:gap-6 items-start min-w-0">
-        {/* Left: Interactive Photo Preview + Photo Selector Strip */}
-        <div className="space-y-4 min-w-0">
-          {/* Compact Top Action Strip */}
-          <div className="surface-card p-3 flex items-center justify-between gap-2 min-w-0">
-            <div className="min-w-0">
-              <h2 className="text-sm sm:text-base font-extrabold text-[#4A4634] truncate">
-                {activePhoto.name}
-              </h2>
-              <p className="text-xs font-bold text-[#6C664C] font-mono-num">
-                {activePhoto.width}×{activePhoto.height}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setShowOriginal((v) => !v)}
-                aria-label="Comparar antes e depois"
-                title="Antes / Depois"
-                className={`min-w-[44px] min-h-[44px] px-2.5 rounded-[14px] flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer ${
-                  showOriginal ? 'chip-active' : 'btn-cushion'
-                }`}
-              >
-                <Eye className="w-4 h-4" />
-                <span className="hidden sm:inline">
-                  {showOriginal ? 'Original' : 'Antes'}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setDraft({ ...DEFAULT_PHOTO_EDITS })}
-                aria-label="Restaurar ajustes"
-                title="Restaurar"
-                className="btn-cushion !p-0 w-11 h-11"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onUpdatePhotoEdits(activePhoto.id, draft)}
-                aria-label="Aplicar edição na foto"
-                title="Salvar na foto"
-                className="btn-primary !px-3 text-xs"
-              >
-                <Check className="w-4 h-4" />
-                <span className="hidden sm:inline">Salvar</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Photo Preview Frame */}
-          <div className="surface-card p-3 sm:p-4 flex items-center justify-center min-w-0">
-            <div
-              className="w-full max-w-[460px] surface-inset overflow-hidden relative flex items-center justify-center"
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_390px] gap-3.5 sm:gap-5 items-start min-w-0">
+        {/* 1. Imagem em edição (sempre primeiro no topo para feedback visual imediato) */}
+        <div className="surface-card p-2.5 sm:p-4 flex items-center justify-center min-w-0 lg:col-start-1 lg:row-start-1">
+          <div
+            className={`w-full surface-inset overflow-hidden relative flex items-center justify-center ${
+              draft.cropRatio === '4:5'
+                ? 'max-w-[250px] sm:max-w-[360px]'
+                : 'max-w-[300px] sm:max-w-[430px]'
+            }`}
+            style={{
+              aspectRatio: aspectDef?.aspect || '1 / 1',
+            }}
+          >
+            <img
+              src={activePhoto.src}
+              alt={activePhoto.name}
+              className="w-full h-full object-cover transition-transform duration-150 select-none"
               style={{
-                aspectRatio: aspectDef?.aspect || '1 / 1',
+                filter: previewFilter,
+                transform: previewTransform,
               }}
-            >
-              <img
-                src={activePhoto.src}
-                alt={activePhoto.name}
-                className="w-full h-full object-cover transition-transform duration-150 select-none"
-                style={{
-                  filter: previewFilter,
-                  transform: previewTransform,
-                }}
-              />
-              {showOriginal && (
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[10px] bg-[#4A4634]/80 text-white text-xs font-bold">
-                  Original
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Quick Photo Strip */}
-          <div className="surface-card p-3 min-w-0">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 min-w-0">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handleUpload}
-              />
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                aria-label="Importar nova foto"
-                title="Importar foto"
-                className="btn-cushion !p-0 w-14 h-14 shrink-0 flex flex-col items-center justify-center"
-              >
-                <Upload className="w-5 h-5 text-[#1D78B8]" />
-              </button>
-              {photos.slice(0, 12).map((p) => {
-                const isSelected = p.id === activePhoto.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => onSelectPhoto(p.id)}
-                    aria-label={p.name}
-                    className={`w-14 h-14 rounded-[12px] overflow-hidden border-2 shrink-0 cursor-pointer transition-transform active:scale-95 ${
-                      isSelected
-                        ? 'border-[#D96500] ring-2 ring-[#EE7800]/30'
-                        : 'border-[#B9B28E]'
-                    }`}
-                  >
-                    <img
-                      src={p.thumbnail}
-                      alt={p.name}
-                      className="w-full h-full object-cover"
-                      style={{ filter: buildCssFilter(p.edits) }}
-                    />
-                  </button>
-                );
-              })}
-            </div>
+            />
+            {showOriginal && (
+              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[10px] bg-[#4A4634]/80 text-white text-xs font-bold">
+                Original
+              </span>
+            )}
           </div>
         </div>
 
-        {/* Right: Icon Tool Dock + Sliders */}
-        <div className="surface-card p-4 space-y-4 min-w-0">
+        {/* 2. Edições: Filtro, Cor e Recorte (logo abaixo da imagem no mobile e ao lado no desktop) */}
+        <div className="surface-card p-3.5 sm:p-4 space-y-4 min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-3">
           {/* 3 Tool Category Tabs */}
           <div className="grid grid-cols-3 gap-2 min-w-0">
             <button
@@ -288,9 +196,9 @@ export const PhotoEditor: React.FC<PhotoEditorProps> = ({
 
           <div className="divider-dotted" />
 
-          {/* Tool 1: Filters */}
+          {/* Tool 1: Filters (single-row horizontal scroll strip) */}
           {tool === 'filters' && (
-            <div className="grid grid-cols-4 gap-2 min-w-0">
+            <div className="scroll-strip flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 min-w-0">
               {PHOTO_FILTERS.map((f) => {
                 const active = draft.filter === f.id;
                 return (
@@ -298,7 +206,7 @@ export const PhotoEditor: React.FC<PhotoEditorProps> = ({
                     key={f.id}
                     type="button"
                     onClick={() => patchDraft({ filter: f.id })}
-                    className={`p-1.5 rounded-[12px] flex flex-col items-center gap-1 cursor-pointer min-w-0 ${
+                    className={`p-1.5 w-[74px] shrink-0 rounded-[12px] flex flex-col items-center gap-1 cursor-pointer transition-transform active:scale-95 ${
                       active ? 'chip-active' : 'chip-idle'
                     }`}
                   >
@@ -511,6 +419,99 @@ export const PhotoEditor: React.FC<PhotoEditorProps> = ({
               <LayoutGrid className="w-4 h-4" />
               <span>No Mosaico</span>
             </button>
+          </div>
+        </div>
+
+        {/* 3. Card com nome do arquivo e ações rápidas */}
+        <div className="surface-card p-3 flex items-center justify-between gap-2 min-w-0 lg:col-start-1 lg:row-start-2">
+          <div className="min-w-0">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#4A4634] truncate">
+              {activePhoto.name}
+            </h2>
+            <p className="text-xs font-bold text-[#6C664C] font-mono-num">
+              {activePhoto.width}×{activePhoto.height}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowOriginal((v) => !v)}
+              aria-label="Comparar antes e depois"
+              title="Antes / Depois"
+              className={`min-w-[44px] min-h-[44px] px-2.5 rounded-[14px] flex items-center justify-center gap-1.5 text-xs font-bold cursor-pointer ${
+                showOriginal ? 'chip-active' : 'btn-cushion'
+              }`}
+            >
+              <Eye className="w-4 h-4" />
+              <span className="hidden sm:inline">
+                {showOriginal ? 'Original' : 'Antes'}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDraft({ ...DEFAULT_PHOTO_EDITS })}
+              aria-label="Restaurar ajustes"
+              title="Restaurar"
+              className="btn-cushion !p-0 w-11 h-11"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onUpdatePhotoEdits(activePhoto.id, draft)}
+              aria-label="Aplicar edição na foto"
+              title="Salvar na foto"
+              className="btn-primary !px-3 text-xs"
+            >
+              <Check className="w-4 h-4" />
+              <span className="hidden sm:inline">Salvar</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 4. Lista de outras fotos */}
+        <div className="surface-card p-3 min-w-0 lg:col-start-1 lg:row-start-3">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 min-w-0">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleUpload}
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              aria-label="Importar nova foto"
+              title="Importar foto"
+              className="btn-cushion !p-0 w-14 h-14 shrink-0 flex flex-col items-center justify-center"
+            >
+              <Upload className="w-5 h-5 text-[#1D78B8]" />
+            </button>
+            {photos.slice(0, 12).map((p) => {
+              const isSelected = p.id === activePhoto.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => onSelectPhoto(p.id)}
+                  aria-label={p.name}
+                  className={`w-14 h-14 rounded-[12px] overflow-hidden border-2 shrink-0 cursor-pointer transition-transform active:scale-95 ${
+                    isSelected
+                      ? 'border-[#D96500] ring-2 ring-[#EE7800]/30'
+                      : 'border-[#B9B28E]'
+                  }`}
+                >
+                  <img
+                    src={p.thumbnail}
+                    alt={p.name}
+                    className="w-full h-full object-cover"
+                    style={{ filter: buildCssFilter(p.edits) }}
+                  />
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
