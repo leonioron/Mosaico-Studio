@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+:root {
+  --app-bg: #EFE7A3;
+  --app-surface-top: #FFFFFF;
+  --app-surface-mid: #FAF8F0;
+  --app-surface-bot: #EAE6D7;
+  --app-border: #B9B28E;
+  --app-bevel: #ABA37D;
+  --app-inset: #DDD592;
+  --app-inset-alt: #E2DA9B;
+  --app-inset-border: #C3BA7B;
+  --app-bar-bg: rgba(244, 238, 188, 0.96);
+  --app-bar-border: #B3AB82;
+  --app-text: #4A4634;
+  --app-text-muted: #6C664C;
+  --app-accent: #EE7800;
+  --app-accent-dark: #A64B00;
+  --app-divider: #BDB377;
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html,
+body,
+#root {
+  overflow-x: clip;
+  max-width: 100%;
+  min-height: 100%;
+  background-color: #EFE7A3;
+  color: #4A4634;
+  font-family: 'M PLUS Rounded 1c', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #EFE7A3;
+  background-image: radial-gradient(rgba(148, 138, 76, 0.24) 1.25px, transparent 1.25px);
+  background-size: 16px 16px;
+  background-attachment: fixed;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe-Area Helpers */
+.pt-safe-top {
+  padding-top: var(--app-safe-top);
+}
+
+.pb-safe-bottom {
+  padding-bottom: var(--app-safe-bottom);
+}
+
+.pb-mobile-nav {
+  padding-bottom: calc(88px + var(--app-safe-bottom));
+}
+
+@media (min-width: 768px) {
+  .pb-mobile-nav {
+    padding-bottom: 36px;
+  }
+}
+
+/* Pearlescent 3DS Tactile Surfaces */
+.surface-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F0 58%, #EAE6D7 100%);
+  border: 2px solid #B9B28E;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.92),
+    0 3px 0 #ABA37D,
+    0 6px 14px rgba(74, 70, 52, 0.08);
+}
+
+.surface-inset {
+  background: linear-gradient(180deg, #DDD592 0%, #E2DA9B 100%);
+  border: 2px solid #C3BA7B;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 5px rgba(108, 102, 76, 0.16);
+}
+
+.surface-bar {
+  background: rgba(244, 238, 188, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: #B3AB82;
+}
+
+.divider-dotted {
+  border-top: 2px dotted #BDB377;
+}
+
+/* Tactile Primary Button (Glossy Orange) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #FF9933 0%, #EE7800 58%, #D66400 100%);
+  border: 2px solid #C85B00;
+  border-top-color: #FFC988;
+  border-bottom: 4px solid #A64B00;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 2px 6px rgba(166, 75, 0, 0.22);
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), border-bottom-width 0.12s ease, filter 0.12s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Tactile Secondary Button (Pearlescent Cushion) */
+.btn-cushion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-weight: 700;
+  color: #4A4634;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F3EA 58%, #DDD9C8 100%);
+  border: 2px solid #B7B090;
+  border-bottom: 4px solid #8F886C;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), border-bottom-width 0.12s ease, background 0.12s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-cushion:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F1 58%, #E5E1D2 100%);
+}
+
+.btn-cushion:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.btn-cushion:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Active Chip / Selector */
+.chip-active {
+  background: linear-gradient(180deg, #FFF5E6 0%, #FFE1B8 100%);
+  border: 2px solid #D96500;
+  border-bottom-width: 3px;
+  color: #9A3412;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.chip-idle {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5F3EA 100%);
+  border: 2px solid #B9B28E;
+  border-bottom-width: 3px;
+  color: #4A4634;
+  border-radius: 12px;
+}
+
+/* Tactile Inputs */
+.input-tactile {
+  background: #FFFDF7;
+  border: 2px solid #B9B28E;
+  border-radius: 12px;
+  color: #4A4634;
+  min-height: 44px;
+  padding: 0 12px;
+  box-shadow: inset 0 2px 4px rgba(74, 70, 52, 0.08);
+  outline: none;
+}
+
+.input-tactile:focus {
+  border-color: #D96500;
+  box-shadow: 0 0 0 3px rgba(238, 120, 0, 0.18);
+}
+
+/* Range Slider styled for touch */
+input[type='range'].slider-tactile {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 999px;
+  background: #DDD592;
+  border: 1.5px solid #B9B28E;
+  outline: none;
+}
+
+input[type='range'].slider-tactile::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FF9933 0%, #EE7800 65%, #D66400 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 5px rgba(74, 70, 52, 0.35);
+  cursor: pointer;
+}
+
+input[type='range'].slider-tactile::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FF9933 0%, #EE7800 65%, #D66400 100%);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 5px rgba(74, 70, 52, 0.35);
+  cursor: pointer;
+}
+
+/* Smooth infinite scroll loader pulse */
+@keyframes dotBounce {
+  0%, 80%, 100% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0.55;
+  }
+  40% {
+    transform: translateY(-6px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+.loader-dot {
+  animation: dotBounce 0.9s infinite ease-in-out;
+}
+.loader-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.loader-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-dot {
+    animation: none;
+  }
+  .btn-primary,
+  .btn-cushion {
+    transition: none;
+  }
+}

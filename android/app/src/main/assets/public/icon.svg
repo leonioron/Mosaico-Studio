@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7F1BC"/>
+      <stop offset="100%" stop-color="#E5DA88"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#FAF8F0"/>
+      <stop offset="100%" stop-color="#EAE6D7"/>
+    </linearGradient>
+    <linearGradient id="orangeTile" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFA545"/>
+      <stop offset="100%" stop-color="#DD6900"/>
+    </linearGradient>
+    <linearGradient id="blueTile" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3595D6"/>
+      <stop offset="100%" stop-color="#1D78B8"/>
+    </linearGradient>
+    <linearGradient id="mintTile" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#29A377"/>
+      <stop offset="100%" stop-color="#16805A"/>
+    </linearGradient>
+    <linearGradient id="coralTile" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E5557D"/>
+      <stop offset="100%" stop-color="#C93B62"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#7B7349" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <!-- Full-bleed warm cream rounded canvas -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+
+  <!-- Subtle dot grid motif -->
+  <g fill="#948A4C" fill-opacity="0.22">
+    <circle cx="56" cy="56" r="5"/>
+    <circle cx="120" cy="56" r="5"/>
+    <circle cx="392" cy="56" r="5"/>
+    <circle cx="456" cy="56" r="5"/>
+    <circle cx="56" cy="456" r="5"/>
+    <circle cx="120" cy="456" r="5"/>
+    <circle cx="392" cy="456" r="5"/>
+    <circle cx="456" cy="456" r="5"/>
+  </g>
+
+  <!-- Pearlescent outer frame card -->
+  <rect x="64" y="64" width="384" height="384" rx="74" fill="url(#cardGrad)" stroke="#B9B28E" stroke-width="10" filter="url(#softShadow)"/>
+
+  <!-- Mosaic Tile 1 (Top-Left, Tall Blue Landscape) -->
+  <rect x="102" y="102" width="144" height="196" rx="28" fill="url(#blueTile)"/>
+  <circle cx="148" cy="154" r="22" fill="#FFF2B8"/>
+  <path d="M102 252 L148 202 L190 244 L222 214 L246 244 L246 270 Q246 298 218 298 L130 298 Q102 298 102 270 Z" fill="#125587" fill-opacity="0.55"/>
+
+  <!-- Mosaic Tile 2 (Top-Right, Orange Glossy Frame) -->
+  <rect x="266" y="102" width="144" height="128" rx="28" fill="url(#orangeTile)"/>
+  <circle cx="338" cy="166" r="30" fill="#FFFFFF" fill-opacity="0.28"/>
+  <circle cx="338" cy="166" r="15" fill="#FFFFFF"/>
+
+  <!-- Mosaic Tile 3 (Bottom-Left, Mint) -->
+  <rect x="102" y="318" width="144" height="92" rx="26" fill="url(#mintTile)"/>
+  <path d="M126 382 Q156 340 190 366 T228 352" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-opacity="0.88"/>
+
+  <!-- Mosaic Tile 4 (Bottom-Right, Tall Coral) -->
+  <rect x="266" y="250" width="144" height="160" rx="28" fill="url(#coralTile)"/>
+  <rect x="296" y="286" width="84" height="62" rx="14" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-opacity="0.92"/>
+  <circle cx="322" cy="312" r="9" fill="#FFFFFF"/>
+  <path d="M300 344 L334 316 L354 334 L374 318" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+</svg>

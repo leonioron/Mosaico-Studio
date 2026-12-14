@@ -1,0 +1,6 @@
+{
+  "name": "Mosaico Studio",
+  "description": "Editor de fotos e criador de mosaicos mobile-first 100% offline com controle de ordem, posição, filtros, recorte, molduras, textos, adesivos e empacotamento Android via Capacitor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
