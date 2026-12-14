@@ -35,33 +35,26 @@ jobs:
         run: |
           mkdir -p ~/.gradle/init.d
           cat <<'EOF' > ~/.gradle/init.d/maven-mirror.gradle
+          def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          def redirectRepos = { repos ->
+            repos.all { repo ->
+              if (repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository && repo.url != null) {
+                def repoUrl = repo.url.toString()
+                if (repoUrl.startsWith('https://repo.maven.apache.org/maven2') || repoUrl.startsWith('https://repo1.maven.org/maven2')) {
+                  repo.setUrl(mirrorUrl)
+                }
+              }
+            }
+          }
+
+          gradle.settingsEvaluated { settings ->
+            redirectRepos(settings.pluginManagement.repositories)
+            redirectRepos(settings.dependencyResolutionManagement.repositories)
+          }
+
           allprojects {
-            buildscript {
-              repositories {
-                all { ArtifactRepository repo ->
-                  if (repo instanceof MavenArtifactRepository) {
-                    def url = repo.url.toString()
-                    if (url.startsWith('https://repo.maven.apache.org/maven2') || url.startsWith('https://repo1.maven.org/maven2')) {
-                      project.logger.lifecycle "Redirecting ${url} to Google Maven Central mirror"
-                      remove repo
-                      maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
-                    }
-                  }
-                }
-              }
-            }
-            repositories {
-              all { ArtifactRepository repo ->
-                if (repo instanceof MavenArtifactRepository) {
-                  def url = repo.url.toString()
-                  if (url.startsWith('https://repo.maven.apache.org/maven2') || url.startsWith('https://repo1.maven.org/maven2')) {
-                    project.logger.lifecycle "Redirecting ${url} to Google Maven Central mirror"
-                    remove repo
-                    maven { url "https://maven-central.storage-download.googleapis.com/maven2/" }
-                  }
-                }
-              }
-            }
+            redirectRepos(buildscript.repositories)
+            redirectRepos(repositories)
           }
           EOF
 
